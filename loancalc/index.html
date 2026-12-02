@@ -98,6 +98,8 @@ button.go{color:#fff!important}
 <div class="err" id="err" role="alert"></div></fieldset>
 <div class="fld"><label class="f" for="g" data-k="gen"></label>
 <select id="g"><option value="m" data-k="male"></option><option value="f" data-k="female"></option><option value="o" data-k="other"></option></select></div>
+<div class="fld"><label class="f" for="co" data-k="coL"></label>
+<select id="co"><option value="" data-k="coN"></option><option value="m" data-k="male"></option><option value="f" data-k="female"></option><option value="o" data-k="other"></option></select><small data-k="coS"></small></div>
 <div class="fld"><label class="f" for="emp" data-k="emp"></label>
 <select id="emp"><option value="pvt" data-k="e1"></option><option value="govt" data-k="e2"></option><option value="self" data-k="e3"></option><option value="pens" data-k="e4"></option></select></div>
 <div class="fld"><label class="f" for="pv" data-k="pvN"></label><input id="pv" type="number" min="1" step="1" inputmode="numeric" data-p="phP"><small id="pvF"></small></div>
@@ -110,7 +112,7 @@ button.go{color:#fff!important}
 <label class="chk"><input type="checkbox" id="rs"><span><span data-k="rs"></span><small data-k="rsS"></small></span></label>
 <label class="chk"><input type="checkbox" id="nri"><span data-k="nri"></span></label>
 <label class="chk"><input type="checkbox" id="ins"><span><span data-k="ins"></span><small data-k="inss"></small></span></label>
-<label class="chk"><input type="checkbox" id="h345"><span data-k="h345"></span></label>
+<label class="chk"><input type="checkbox" id="h345"><span><span data-k="h345"></span><small id="h345n" data-k="creN" hidden></small></span></label>
 <label class="chk"><input type="checkbox" id="green"><span data-k="green"></span></label>
 <button type="submit" class="go" data-k="go"></button>
 </form>
@@ -182,7 +184,15 @@ i_bt:["Banks give a lower rate if you move an existing home loan to them.|Bank o
 i_rs:["Bank of Baroda gives a lower rate for resale, fully disbursed and Government project properties.|Bank of Baroda (0.10% off).|Bank of Baroda only. It does not add to the balance transfer concession.","बैंक ऑफ बड़ौदा पुनर्विक्रय, पूरी तरह वितरित और सरकारी परियोजना की संपत्तियों पर कम दर देता है।|बैंक ऑफ बड़ौदा (0.10% कम)।|केवल बैंक ऑफ बड़ौदा। यह बैलेंस ट्रांसफर की छूट के साथ जुड़ती नहीं है।","बँक ऑफ बडोदा पुनर्विक्री, पूर्ण वितरित आणि सरकारी प्रकल्पातील मालमत्तांवर कमी दर देते.|बँक ऑफ बडोदा (0.10% कमी).|फक्त बँक ऑफ बडोदा. ही बॅलन्स ट्रान्सफर सवलतीत मिसळत नाही."],
 i_nri:["Bank of India has a special product for NRIs and women at a fixed 7.90%.|Bank of India (Star Pravasi Loan).|Bank of India only. If 7.90% is lower than its normal rate, we show 7.90%.","बैंक ऑफ इंडिया के पास NRI और महिलाओं के लिए 7.90% की निश्चित दर वाला विशेष उत्पाद है।|बैंक ऑफ इंडिया (स्टार प्रवासी लोन)।|केवल बैंक ऑफ इंडिया। यदि 7.90% उसकी सामान्य दर से कम हो तो हम 7.90% दिखाते हैं।","बँक ऑफ इंडियाकडे NRI आणि महिलांसाठी 7.90% निश्चित दराचे विशेष उत्पादन आहे.|बँक ऑफ इंडिया (स्टार प्रवासी लोन).|फक्त बँक ऑफ इंडिया. 7.90% त्याच्या सामान्य दरापेक्षा कमी असल्यास आम्ही 7.90% दाखवतो."],
 i_ins:["Some banks quote a lower rate when you take loan insurance.|Bank of Baroda (0.05% cheaper), HDFC (its rates are quoted with insurance) and Bank of India (may give up to 0.10% extra).|Bank of Baroda uses its with-insurance rate. For HDFC and Bank of India we only show a note.","कुछ बैंक लोन बीमा लेने पर कम दर देते हैं।|बैंक ऑफ बड़ौदा (0.05% सस्ता), HDFC (दरें बीमा के साथ बताई जाती हैं) और बैंक ऑफ इंडिया (0.10% तक अतिरिक्त छूट संभव)।|बैंक ऑफ बड़ौदा बीमा वाली दर चुनता है। HDFC और बैंक ऑफ इंडिया के लिए हम केवल नोट दिखाते हैं।","काही बँका कर्ज विमा घेतल्यास कमी दर देतात.|बँक ऑफ बडोदा (0.05% स्वस्त), HDFC (दर विम्यासह सांगितले जातात) आणि बँक ऑफ इंडिया (0.10% पर्यंत अतिरिक्त सवलत शक्य).|बँक ऑफ बडोदा विम्यासह दर वापरते. HDFC आणि बँक ऑफ इंडियासाठी आम्ही फक्त टीप दाखवतो."],
-i_h345:["Central Bank has separate rates when this is your 3rd, 4th or 5th home loan.|Central Bank of India.|Central Bank only.","यह आपका तीसरा, चौथा या पाँचवाँ होम लोन हो तो सेंट्रल बैंक की दरें अलग हैं।|सेंट्रल बैंक ऑफ इंडिया।|केवल सेंट्रल बैंक।","हे तुमचे तिसरे, चौथे किंवा पाचवे गृहकर्ज असल्यास सेंट्रल बँकेचे दर वेगळे आहेत.|सेंट्रल बँक ऑफ इंडिया.|फक्त सेंट्रल बँक."],
+i_h345:["Banks treat a 3rd, 4th or 5th home as commercial real estate (CRE) and charge a higher rate. Approximate extra added: Bank of India +0.50%, Bank of Baroda +0.50%, HDFC +0.25%. Central Bank uses its own 3rd, 4th and 5th home rates. Indian Bank: extra not known, ask the bank. These CRE figures are approximate.|All banks.|All banks.","बैंक तीसरे, चौथे या पाँचवें घर को कमर्शियल रियल एस्टेट (CRE) मानते हैं और ऊँची दर लेते हैं। अनुमानित अतिरिक्त दर: बैंक ऑफ इंडिया +0.50%, बैंक ऑफ बड़ौदा +0.50%, HDFC +0.25%। सेंट्रल बैंक तीसरे, चौथे और पाँचवें घर के लिए अपनी अलग दरें लगाता है। इंडियन बैंक: अतिरिक्त दर ज्ञात नहीं, बैंक से पूछें। ये CRE आँकड़े अनुमानित हैं।|सभी बैंक।|सभी बैंक।","बँका तिसरे, चौथे किंवा पाचवे घर व्यावसायिक स्थावर मालमत्ता (CRE) मानतात आणि जास्त दर आकारतात. अंदाजे अतिरिक्त दर: बँक ऑफ इंडिया +0.50%, बँक ऑफ बडोदा +0.50%, HDFC +0.25%. सेंट्रल बँक तिसऱ्या, चौथ्या आणि पाचव्या घरासाठी स्वतःचे वेगळे दर वापरते. इंडियन बँक: अतिरिक्त दर माहीत नाही, बँकेला विचारा. हे CRE आकडे अंदाजे आहेत.|सर्व बँका.|सर्व बँका."],
+creN:["CRE rates are approximate. The bank confirms the final extra.","CRE दरें अनुमानित हैं। अंतिम अतिरिक्त दर बैंक तय करता है।","CRE दर अंदाजे आहेत. अंतिम अतिरिक्त दर बँक ठरवते."],
+creA:["Includes about +{0}% CRE extra for a 3rd, 4th or 5th home (approximate)","तीसरे, चौथे या पाँचवें घर के लिए लगभग +{0}% CRE अतिरिक्त शामिल (अनुमानित)","तिसऱ्या, चौथ्या किंवा पाचव्या घरासाठी सुमारे +{0}% CRE अतिरिक्त समाविष्ट (अंदाजे)"],
+creU:["CRE extra for a 3rd, 4th or 5th home is not known for this bank. The actual rate may be higher","इस बैंक के लिए तीसरे, चौथे या पाँचवें घर का CRE अतिरिक्त ज्ञात नहीं है। वास्तविक दर अधिक हो सकती है","या बँकेसाठी तिसऱ्या, चौथ्या किंवा पाचव्या घराचा CRE अतिरिक्त दर माहीत नाही. प्रत्यक्ष दर जास्त असू शकतो"],
+creB:["3rd, 4th or 5th home: ","तीसरा, चौथा या पाँचवाँ घर: ","तिसरे, चौथे किंवा पाचवे घर: "],
+coL:["Co-applicant","सह-आवेदक","सह-अर्जदार"],
+coN:["No co-applicant","कोई सह-आवेदक नहीं","सह-अर्जदार नाही"],
+coS:["Choose the co-applicant's gender, if any","यदि कोई सह-आवेदक है तो उसका लिंग चुनें","सह-अर्जदार असल्यास त्यांचे लिंग निवडा"],
+nGLy:["Cent Grih Lakshmi rate, because a woman is an applicant or co-applicant","सेंट गृह लक्ष्मी दर, क्योंकि एक महिला आवेदक या सह-आवेदक है","सेंट गृह लक्ष्मी दर, कारण एक महिला अर्जदार किंवा सह-अर्जदार आहे"],
 i_green:["Central Bank has cheaper schemes for green (eco-friendly) homes.|Central Bank of India (0.10% lower for Home Loan and 3rd/4th/5th house; same for Grih Lakshmi).|Central Bank only.","सेंट्रल बैंक की ग्रीन (पर्यावरण-अनुकूल) घरों के लिए सस्ती योजनाएँ हैं।|सेंट्रल बैंक ऑफ इंडिया (होम लोन और तीसरे/चौथे/पाँचवें घर पर 0.10% कम; गृह लक्ष्मी पर समान)।|केवल सेंट्रल बैंक।","सेंट्रल बँकेच्या ग्रीन (पर्यावरणपूरक) घरांसाठी स्वस्त योजना आहेत.|सेंट्रल बँक ऑफ इंडिया (गृहकर्ज आणि तिसऱ्या/चौथ्या/पाचव्या घरावर 0.10% कमी; गृह लक्ष्मीवर सारखेच).|फक्त सेंट्रल बँक."],
 ownN:["Rate quoted from your advisor (optional)","आपके सलाहकार से मिली दर (वैकल्पिक)","तुमच्या सल्लागाराकडून मिळालेला दर (ऐच्छिक)"],
 d2a:["EMI and savings figures are estimates too. Confirm with the bank or ","EMI और बचत के आँकड़े भी अनुमानित हैं। बैंक से पुष्टि करें या ","EMI आणि बचतीचे आकडेही अंदाजे आहेत. बँकेकडे खात्री करा किंवा "],
@@ -238,7 +248,10 @@ function indian(s){
  if(s.ntc){var gv=s.emp==="govt"||s.emp==="pens"||(s.emp==="pvt"&&s.inc18);r=gv?7.85:8.30;n.push(t(gv?"nGov":"nOth"))}
  else{r=pick(s.sc,[[800,7.35],[751,7.50],[730,7.65],[701,8.20],[0,8.75]]);if(s.sc<=700)n.push(t("n700"))}
  n.push(t("nFest"));n.push(t("nIB"));
+ if(s.h345)n.push(t("creU"));
  return{r:r,n:n}}
+var CRE={"Bank of India":.50,"Bank of Baroda":.50,"HDFC Bank":.25};
+function cre(x,name,s){var d=CRE[name];if(!s.h345||!d||x.na)return x;x.r+=d;if(x.lo){x.lo+=d;x.hi+=d}x.n.unshift(t("creA",f2(d)));return x}
 function boi(s){
  var n=[],r,sal=s.emp!=="self";
  if(s.ntc){r=8.15;n.push(t("nNT"))}
@@ -273,9 +286,9 @@ function central(s){
  if(i<0)return{na:t("naC"),n:[]};
  var HL=[7.45,7.65,8.15,8.95,9.00],GH=[7.35,7.55,8.05,8.85,8.90],H3=[7.95,8.15,8.65,9.45,9.50],G3=[7.85,8.05,8.55,9.35,9.40],GL=[7.25,7.45,7.75,8.35,8.50];
  var r=s.h345?(s.green?G3[i]:H3[i]):(s.green?GH[i]:HL[i]);
- n.push(t(s.h345?(s.green?"nC2":"nC1"):(s.green?"nC3":"nC4")));
+ if(!s.h345&&s.fem){var j=s.ntc?2:i;r=GL[j];n.push(t("nGLy")+(s.ntc?t("nGW"):""))}
+ else n.push(t(s.h345?(s.green?"nC2":"nC1"):(s.green?"nC3":"nC4")));
  if(s.ntc)n.push(t("nC7"));
- if(!s.h345){var j=s.ntc&&s.f?2:i;n.push(t("nGL",f2(GL[j]))+(s.ntc&&s.f?t("nGW"):""))}
  return{r:r,n:n}}
 var BANKS=[["Indian Bank",indian],["Bank of India",boi],["Bank of Baroda",bob],["HDFC Bank",hdfc],["Central Bank of India",central]];
 var MAXL={"Indian Bank":75,"Bank of India":90,"Bank of Baroda":90,"HDFC Bank":90,"Central Bank of India":90};
@@ -288,7 +301,7 @@ function emiOf(P,r,y){var i=r/1200,n=y*12,k=Math.pow(1+i,n);return P*i*k/(k-1)}
 function hasLoan(s){return s.amt>0&&s.yrs>0}
 function emiHtml(x,s){if(!hasLoan(s))return"";var P=s.amt,m=emiOf(P,x.r,s.yrs);x.tot=m*s.yrs*12-P;return'<div class="emi">'+t("emi","<b>₹"+Math.round(m).toLocaleString("en-IN")+"</b>",inr(x.tot))+'</div>'}
 function read(){var v=function(i){return $(i).checked};
- var o={sc:parseInt($("sc").value,10),ntc:v("mn"),own:parseFloat($("own").value),f:$("g").value==="f",emp:$("emp").value,young:v("young"),inc18:v("inc18"),amt:parseInt($("amt").value,10),yrs:parseFloat($("yrs").value),bt:v("bt"),rs:v("rs"),pv:parseInt($("pv").value,10),nri:v("nri"),ins:v("ins"),h345:v("h345"),green:v("green")};o.amtIn=o.amt;if(o.pv>0&&o.amt>.9*o.pv){o.amt=Math.floor(o.pv*.9);o.cap=true}return o}
+ var o={sc:parseInt($("sc").value,10),ntc:v("mn"),own:parseFloat($("own").value),f:$("g").value==="f",emp:$("emp").value,young:v("young"),inc18:v("inc18"),amt:parseInt($("amt").value,10),yrs:parseFloat($("yrs").value),bt:v("bt"),rs:v("rs"),pv:parseInt($("pv").value,10),nri:v("nri"),ins:v("ins"),h345:v("h345"),green:v("green"),co:$("co").value};o.fem=o.f||o.co==="f";o.amtIn=o.amt;if(o.pv>0&&o.amt>.9*o.pv){o.amt=Math.floor(o.pv*.9);o.cap=true}return o}
 var NOTE=function(){return'<div class="note"><b>'+t("noteB")+'</b>'+t("noteT")+'</div>'};
 function empty(){$("out").innerHTML=NOTE()+'<div class="panel empty">'+t("empty")+'</div>'}
 function run(){
@@ -296,7 +309,7 @@ function run(){
  if(!$("mc").checked&&!$("mn").checked){e.textContent=t("errM");empty();return}
  if(!s.ntc&&(isNaN(s.sc)||s.sc<300||s.sc>900)){e.textContent=t("errS");empty();return}
  if(s.amtIn>1e8){amtShow();empty();return}
- var res=BANKS.map(function(b){var x=b[1](s);x.name=b[0];var m=MAXL[b[0]];if(!x.na&&s.pv>0&&s.amt>0&&s.amt/s.pv*100>m)x={name:b[0],na:t("nLtv",m,(s.amt/s.pv*100).toFixed(1),inr(s.pv*m/100)),n:[]};return x});
+ var res=BANKS.map(function(b){var x=cre(b[1](s),b[0],s);x.name=b[0];var m=MAXL[b[0]];if(!x.na&&s.pv>0&&s.amt>0&&s.amt/s.pv*100>m)x={name:b[0],na:t("nLtv",m,(s.amt/s.pv*100).toFixed(1),inr(s.pv*m/100)),n:[]};return x});
  var ok=res.filter(function(x){return !x.na}).sort(function(a,b){return a.r-b.r});
  var no=res.filter(function(x){return x.na});
  var h="";
@@ -316,7 +329,8 @@ function run(){
  var msg="Hi OwnWard, I used LoanCalc and would like help with a home loan.\nCredit: "+(s.ntc?"New to credit":"CIBIL about "+s.sc)+"\nEmployment: "+EMP[$("emp").selectedIndex]+(hasLoan(s)?"\nLoan: ₹"+s.amt.toLocaleString("en-IN")+" for "+s.yrs+" years":"")+(s.pv>0&&s.amt>0?"\nProperty value: ₹"+s.pv.toLocaleString("en-IN")+" (LTV "+(s.amt/s.pv*100).toFixed(1)+"%)":"")+(ok.length?"\nLowest estimate: "+ok[0].name+" at "+f2(ok[0].r)+"%":"")+(s.own>0?"\nRate I was offered: "+s.own+"%":"")+"\nPlease call me back.";
  var wa='<a class="wa" target="_blank" rel="noopener" href="https://wa.me/918591857988?text='+encodeURIComponent(msg)+'">'+t("wa")+'</a>';
  no.forEach(function(x){h+='<div class="bank na"><div class="top"><span class="nm">'+x.name+'</span><div class="rate">'+t("na")+'</div></div><ul><li>'+x.na+'</li></ul></div>'});
- $("out").innerHTML=NOTE()+top+sg+h+wa}
+ var cw=s.h345?'<div class="save"><b>'+t("creB")+'</b>'+t("creN")+'</div>':"";
+ $("out").innerHTML=NOTE()+cw+top+sg+h+wa}
 function shown(){return $("out").querySelector(".bank")}
 function amtShow(){var v=parseInt($("amt").value,10),a=$("amtF");a.style.color="";if(v>1e8){a.textContent=t("errA");a.style.color="var(--no)"}else a.textContent=v>0?"₹"+v.toLocaleString("en-IN")+(v>=1e5?" ("+inr(v)+")":""):""}
 function pvShow(){var v=parseInt($("pv").value,10);$("pvF").textContent=v>0?"₹"+v.toLocaleString("en-IN")+(v>=1e5?" ("+inr(v)+")":""):""}
@@ -327,10 +341,12 @@ function lang(i){L=i;document.documentElement.lang=["en","hi","mr"][i];
  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.l===i))});
  $("disc").innerHTML=t("d2a")+'<a href="https://wa.me/918591857988?text='+encodeURIComponent("Hi OwnWard, I would like to book a free introductory call.")+'" target="_blank" rel="noopener" style="color:inherit;font-weight:600">'+t("d2b")+'</a>';
  amtShow();pvShow();ltvShow();INFO.forEach(function(k){var p=$("p_"+k);if(p&&!p.hidden)infoFill(k)});document.querySelectorAll("button.i").forEach(function(b){b.setAttribute("aria-label",t("iL"))});if(shown()||$("err").textContent)run();else empty()}
-function mode(){var c=$("mc").checked,n=$("mn").checked,s=c||n;$("scw").hidden=!c;INFO.forEach(function(k){var lb=$(k).closest("label"),show=k==="inc18"?n:k==="bt"?c:s;lb.hidden=!show;if(!show){$(k).checked=false;var p=$("p_"+k);if(p)p.hidden=true}})}
+function mode(){var c=$("mc").checked,n=$("mn").checked,s=c||n;$("scw").hidden=!c;INFO.forEach(function(k){var lb=$(k).closest("label"),show=k==="inc18"?n:k==="bt"?c:s;lb.hidden=!show;if(!show){$(k).checked=false;var p=$("p_"+k);if(p)p.hidden=true}});creShow()}
+function creShow(){$("h345n").hidden=!$("h345").checked}
+$("h345").addEventListener("change",creShow);
 $("f").addEventListener("submit",function(ev){ev.preventDefault();run();if(window.innerWidth<=820)$("out").scrollIntoView({behavior:"smooth"})});
 ["mc","mn"].forEach(function(i){$(i).addEventListener("change",mode)});
-["mc","mn","g","emp","young","inc18","bt","rs","nri","ins","h345","green"].forEach(function(i){$(i).addEventListener("change",function(){if(shown())run()})});
+["mc","mn","g","co","emp","young","inc18","bt","rs","nri","ins","h345","green"].forEach(function(i){$(i).addEventListener("change",function(){if(shown())run()})});
 ["sc","amt","pv","yrs","own"].forEach(function(i){$(i).addEventListener("input",function(){if(i==="amt")amtShow();if(i==="pv")pvShow();if(i==="amt"||i==="pv")ltvShow();if(shown())run()})});
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){lang(+b.dataset.l)})});
 for(var y=1;y<=30;y++){var o=document.createElement("option");o.value=y;o.textContent=y;$("yrs").appendChild(o)}
